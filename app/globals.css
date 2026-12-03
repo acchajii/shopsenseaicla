@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body {
+  @apply bg-ink-950 text-slate-200 antialiased font-sans;
+  background-image: radial-gradient(48rem 26rem at 85% -8%, rgba(94,234,212,.10), transparent),
+                    radial-gradient(40rem 24rem at -10% 0%, rgba(99,102,241,.14), transparent);
+  background-attachment: fixed;
+}
+:focus-visible { @apply outline-2 outline-offset-2 outline-signal; }
+
+@layer components {
+  .panel { @apply rounded-2xl border border-ink-700 bg-ink-900/80; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-signal text-ink-950 hover:bg-signal-dim; }
+  .btn-ghost { @apply btn border border-ink-700 bg-ink-800 text-white hover:border-signal/50; }
+  .input { @apply w-full rounded-xl border border-ink-700 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-signal/60; }
+  .chip { @apply inline-flex items-center rounded-full border border-ink-700 bg-ink-800 px-3 py-1.5 text-xs text-slate-300 transition hover:border-signal/60 hover:text-white; }
+  .chip-on { @apply border-signal bg-signal/10 text-signal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
